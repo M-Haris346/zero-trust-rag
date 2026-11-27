@@ -233,3 +233,15 @@ The tests and `scripts/serve.py` run on a selector event loop instead.
 - [0005 JWT identity (HS256 for the demo)](docs/decisions/0005-jwt-and-identity.md)
 - [0006 Embedder interface](docs/decisions/0006-embedder-interface.md)
 - [0007 The LLM boundary](docs/decisions/0007-llm-boundary.md)
+
+## How this was built
+
+I built this with Claude Code, working from my own specification ([CLAUDE.md](CLAUDE.md)) one phase
+at a time. Each phase started as a plan that I reviewed, amended and approved before any code was
+written. I then reviewed the output and the real test runs, and pushed back where something was
+wrong. Commits written with Claude Code carry a `Co-Authored-By` trailer. I can explain every design
+decision in this repository, and the reasoning is written down in the ADRs above.
+
+## License
+
+[MIT](LICENSE)
