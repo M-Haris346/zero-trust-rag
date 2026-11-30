@@ -10,6 +10,19 @@ The claim this repo is built to prove with automated tests:
 > This holds even if the application code forgets a filter, and even if
 > retrieved content or the user's question contains a prompt-injection attack.
 
+## Demo
+
+![Terminal recording of scripts/demo.py: every access-control step prints PASS or DENIED](docs/media/demo.svg)
+
+Real output of [`scripts/demo.py`](scripts/demo.py) against the running API,
+captured on 2026-11-30 and rendered as an animated SVG. Bob cannot see the
+restricted salary bands, a forged token for a tenant he is not in returns zero
+documents, a grant gives Carol access and a revoke removes it on the next
+request, and `/query` refuses to answer Bob from a document he cannot read.
+The run uses the fake LLM and fake embedder (`LLM_PROVIDER=fake EMBEDDER=fake`),
+so it shows access control, not answer quality. Reproduce it with the two
+commands under [Quickstart](#quickstart).
+
 ## Architecture
 
 ```mermaid
@@ -154,7 +167,7 @@ uv run pytest -v
 uv run python -m scripts.serve  # API on http://127.0.0.1:8000 (docs at /docs)
 ```
 
-Terminal demo of the whole access-control story (for a screen recording):
+Terminal demo of the whole access-control story (the [Demo](#demo) above is a capture of this):
 
 ```bash
 APP_ENV=dev LLM_PROVIDER=fake EMBEDDER=fake uv run python -m scripts.serve   # terminal 1
